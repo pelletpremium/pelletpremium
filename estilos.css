@@ -43,6 +43,7 @@ button,input,select{font:inherit}
 .portada__grilla{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,410px);gap:40px;align-items:center}
 .portada__texto{display:grid;gap:22px;justify-items:start}
 h1{font-size:clamp(52px,6.3vw,96px);line-height:.98}
+.h1__tema{display:block;margin-bottom:14px;color:var(--crema);font-size:clamp(17px,1.7vw,24px);font-weight:700;line-height:1.2;letter-spacing:0}
 h1 em{display:block;color:var(--naranjo);font-style:italic}
 .portada__bajada{max-width:25em;font-size:19px;line-height:1.45;text-shadow:0 1px 12px var(--carbon),0 0 3px var(--carbon)}
 
