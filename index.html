@@ -1,665 +1,274 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-CL">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- TITULO: lo que aparece en la pestaña del navegador y en Google -->
-  <title>Pellet Premium — Pellets Grado A1 certificados</title>
-
-  <!-- DESCRIPCION: texto que muestra Google debajo del titulo en los resultados de busqueda -->
-  <meta name="description" content="Pellets de biomasa Grado A1 certificados por Bureau Veritas. Entrega a domicilio en Chillán, Bulnes, San Carlos, Pinto y Chillán Viejo. Precio $3.990/bolsa." />
-
-  <!-- ICONO: el logo que aparece en la pestaña del navegador (archivo logo.png en la misma carpeta) -->
-  <link rel="icon" href="logo.png" type="image/png" />
-
-  <!-- FUENTES: carga Montserrat (titulos) e Inter (texto) desde Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- ESTILOS: archivo style.css con todos los colores, tamaños y diseño -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- OPEN GRAPH: vista previa al compartir en WhatsApp, Instagram, Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pellet Premium — Pellets Grado A1 certificados" />
-  <meta property="og:description" content="Pellets de biomasa Grado A1 certificados por Bureau Veritas. Entrega a domicilio en Chillán, Bulnes, San Carlos, Pinto y Chillán Viejo. Precio $3.990/bolsa." />
-  <meta property="og:image" content="https://pelletpremium.cl/producto1.png" />
-  <meta property="og:url" content="https://pelletpremium.cl/" />
-  <meta property="og:locale" content="es_CL" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pellet Xpress | Venta y despacho de pellet en Chillán</title>
+  <meta name="description" content="Venta y despacho de pellet en Chillán, Chillán Viejo, Bulnes, Coihueco, Pinto y San Carlos. Sacos de 15 kg y pallets.">
+  <meta property="og:title" content="Pellet Xpress | Venta y despacho de pellet en Chillán">
+  <meta property="og:description" content="Pellet en sacos de 15 kg y pallets, con despacho en Chillán y alrededores.">
+  <meta property="og:type" content="website">
+  <!-- Dominio: si se cambia a pelletxpress.cl, reemplazarlo en estas 3 líneas y en el archivo CNAME. -->
+  <link rel="canonical" href="https://pelletpremium.cl/">
+  <meta property="og:url" content="https://pelletpremium.cl/">
+  <meta property="og:image" content="https://pelletpremium.cl/assets/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="es_CL">
+  <meta name="theme-color" content="#17110D">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/montserrat.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fuego.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="estilos.css?v=14">
+  <script src="datos.js?v=14"></script>
+  <script>
+    // Se decide antes de dibujar la página, para que no parpadee la otra versión.
+    (() => {
+      const local = ["127.0.0.1", "localhost"].includes(location.hostname) && new URLSearchParams(location.search).get("version");
+      const pedidos = local ? local !== "info" : PELLET_DATOS.pedidosActivos;
+      document.documentElement.classList.add(pedidos ? "modo-pedidos" : "modo-info");
+    })();
+  </script>
+  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("con-movimiento");</script>
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<!-- ══════════════════════════════════════════
-     CONFIGURACION GLOBAL
-     Cambia aqui el numero de WhatsApp, precio, etc.
-     ══════════════════════════════════════════ -->
-<script>
-  const WHATSAPP_NUMBER  = '56991063529';
-  const WA_MSG_TEMPLATE  = 'Hola! Quiero hacer un pedido de pellets. ';
-</script>
-
-
-<!-- ══════════════════════════════════════════
-     HEADER (barra de navegacion superior)
-     ══════════════════════════════════════════ -->
-<header>
-  <div class="header-inner">
-
-    <a href="#" class="logo">
-      <img src="logo.png" alt="Pellet Premium" onerror="this.style.display='none'" />
-      <span class="logo-text">Pellet<span>Premium</span></span>
-    </a>
-
-    <nav>
-      <a href="#beneficios">Beneficios</a>
-      <a href="#precios">Precios</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#contacto">Contacto</a>
-      <a href="#pedido" class="btn btn-primary nav-cta">Pedir ahora</a>
-    </nav>
-
-    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
-      <span></span><span></span><span></span>
+  <header class="encabezado" id="encabezado">
+    <p class="aviso-prueba" data-prueba data-modo="pedidos">Vista de prueba: los precios y despachos son de ejemplo.</p>
+    <div class="ancho encabezado__fila">
+      <a href="#inicio" aria-label="Pellet Xpress, inicio"><img src="assets/logo-linea-oscuro.svg" alt="Pellet Xpress" width="270" height="23"></a>
+      <nav aria-label="Principal">
+        <a href="#como-pedir" data-modo="pedidos">Cómo pedir</a>
+        <a href="#productos">Productos</a>
+        <a href="#zonas">Zonas</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <button class="boton boton--chico" type="button" data-abrir-pedido="1" data-modo="pedidos">Pedir</button>
+      <a class="boton boton--chico" data-enlace-consulta target="_blank" rel="noopener" data-modo="info">WhatsApp</a>
     </div>
-  </div>
+  </header>
 
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#beneficios" onclick="cerrarMenu()">Beneficios</a>
-    <a href="#precios" onclick="cerrarMenu()">Precios</a>
-    <a href="#como-funciona" onclick="cerrarMenu()">Cómo funciona</a>
-    <a href="#contacto" onclick="cerrarMenu()">Contacto</a>
-    <a href="#pedido" class="btn btn-primary" style="text-align:center" onclick="cerrarMenu()">Pedir ahora</a>
-  </div>
-</header>
-
-
-<!-- ══════════════════════════════════════════
-     HERO
-     ══════════════════════════════════════════ -->
-<section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <span class="badge">Grado A1 — La más alta clasificación</span>
-        <h1>El pellet que <span>rinde más</span> y llega a tu puerta</h1>
-        <p>Pellets de biomasa certificados por Bureau Veritas. Máxima eficiencia energética, mínimas cenizas. Entrega a domicilio en Chillán, Bulnes, San Carlos, Pinto y Chillán Viejo.</p>
-        <div class="hero-btns">
-          <a href="#pedido" class="btn btn-primary">Hacer mi pedido</a>
-          <a href="#como-funciona" class="btn btn-outline">Cómo funciona</a>
+  <main id="contenido">
+    <section class="portada" id="inicio">
+      <div class="portada__fondo" id="fondo-portada" data-deco aria-hidden="true"><img src="assets/fuego.webp" alt="" width="1800" height="652" fetchpriority="high"></div>
+      <div class="ancho portada__grilla">
+        <div class="portada__texto">
+          <h1>Tu pellet, <em>sin vueltas.</em></h1>
+          <p class="portada__bajada">Pellet en Chillán y alrededores. Te lo llevamos desde <span data-minimo>30</span> sacos<span class="solo-ancho" data-modo="pedidos">, o lo retiras en tienda en la cantidad que necesites</span>.</p>
         </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-value">4,84</span>
-            <span class="stat-label">kWh/kg</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">98,1%</span>
-            <span class="stat-label">Durabilidad</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">6,6%</span>
-            <span class="stat-label">Humedad</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">A1</span>
-            <span class="stat-label">Grado ISO</span>
-          </div>
+
+        <div class="tarjeta-pedido" data-modo="info">
+          <h2>Preventa 2027</h2>
+          <p>Escríbenos y te avisamos por WhatsApp cuando abra.</p>
+          <a class="boton" data-enlace-preventa target="_blank" rel="noopener">Avísame de la preventa</a>
+          <p class="tarjeta-pedido__ayuda">¿Otra consulta? <a data-enlace-consulta target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+        </div>
+
+        <form class="tarjeta-pedido" id="pedido-rapido" data-modo="pedidos" aria-labelledby="titulo-rapido" novalidate>
+          <h2 id="titulo-rapido">Arma tu pedido</h2>
+          <noscript><p>Para armar el pedido aquí, activa JavaScript. También puedes <a href="https://wa.me/56993276429">pedir por WhatsApp</a>.</p></noscript>
+          <label class="campo">Producto
+            <select data-campo="producto"></select>
+          </label>
+          <fieldset class="campo">
+            <legend>Cantidad de sacos</legend>
+            <div class="cantidades" data-cantidades></div>
+            <label class="campo campo--otra" hidden data-otra>Otra cantidad
+              <input type="number" inputmode="numeric" step="1" data-campo="cantidadOtra">
+            </label>
+          </fieldset>
+          <fieldset class="campo">
+            <legend>Entrega</legend>
+            <div class="dos-opciones" data-entrega></div>
+          </fieldset>
+          <label class="campo" data-solo="despacho">Comuna
+            <select data-campo="comuna"></select>
+          </label>
+          <dl class="cuentas" data-cuentas></dl>
+          <button class="boton" type="submit">Continuar pedido</button>
+          <p class="tarjeta-pedido__ayuda">¿Dudas? <a data-enlace-consulta target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="brasa" id="brasa" aria-labelledby="titulo-brasa">
+      <div class="brasa__fija">
+        <canvas class="brasa__chispas" id="chispas" data-deco aria-hidden="true"></canvas>
+        <div class="brasa__halo" id="brasa-halo" data-deco aria-hidden="true"></div>
+        <div class="brasa__texto brasa__texto--izq" id="brasa-izq">
+          <h2 id="titulo-brasa">Saco de 15 kilos, en su envase original.</h2>
+        </div>
+        <div class="brasa__palabra" id="brasa-producto" aria-hidden="true">PELLET</div>
+        <div class="brasa__texto brasa__texto--der" id="brasa-der">
+          <p>Despacho desde <span data-minimo>30</span> sacos hasta pallets de 75.<span data-modo="pedidos"> Si lo retiras, llevas los que necesites.</span></p>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="producto1.png" alt="Bolsa de pellet AcoPellet 15kg Grado A1" />
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
+    <section class="seccion" id="como-pedir" data-modo="pedidos">
+      <div class="ancho pasos-grilla">
+        <h2>Pide en 3 pasos</h2>
+        <ol class="pasos">
+          <li><span aria-hidden="true">1</span><div><h3>Arma tu pedido</h3><p>Elige producto, cantidad y entrega. Ves el total antes de seguir.</p></div></li>
+          <li><span aria-hidden="true">2</span><div><h3>Escoge fecha y turno</h3><p>Mañana de 10 a 12 h o tarde de 14 a 20 h.</p></div></li>
+          <li><span aria-hidden="true">3</span><div><h3>Confirma por WhatsApp</h3><p>Revisamos tu pedido y coordinamos. Pagas por transferencia o en efectivo.</p></div></li>
+        </ol>
+      </div>
+    </section>
 
-<!-- ══════════════════════════════════════════
-     BENEFICIOS
-     ══════════════════════════════════════════ -->
-<section class="beneficios" id="beneficios">
-  <div class="container">
-    <div class="section-header">
-      <h2>Por qué elegir Pellet Premium</h2>
-      <p>No todos los pellets son iguales. Estos son los datos reales que nos diferencian.</p>
-    </div>
-    <div class="beneficios-grid">
-      <div class="beneficio-card">
-        <div class="beneficio-icon">🔥</div>
-        <h3>Máximo poder calorífico</h3>
-        <p>4,84 kWh/kg verificado en laboratorio. Menos pellet para la misma calefacción — tu estufa rinde más.</p>
-      </div>
-      <div class="beneficio-card">
-        <div class="beneficio-icon">💧</div>
-        <h3>Humedad mínima: 6,6%</h3>
-        <p>Por debajo del límite A1 de 10%. Menos humedad = combustión más eficiente y limpia en tu estufa.</p>
-      </div>
-      <div class="beneficio-card">
-        <div class="beneficio-icon">💪</div>
-        <h3>98,1% de durabilidad</h3>
-        <p>No se pulverizan en el transporte. Llegan enteros, sin desperdicios, directamente a tu depósito.</p>
-      </div>
-      <div class="beneficio-card">
-        <div class="beneficio-icon">🏅</div>
-        <h3>Certificado Bureau Veritas</h3>
-        <p>Informe SCF-81995. Todos los parametros verificados por laboratorio independiente acreditado.</p>
-      </div>
-      <div class="beneficio-card">
-        <div class="beneficio-icon">🚚</div>
-        <h3>Entrega coordinada</h3>
-        <p>Turno mañana o tarde, fecha a tu elección. Agendamos todo y te confirmamos por WhatsApp.</p>
-      </div>
-      <div class="beneficio-card">
-        <div class="beneficio-icon">🌿</div>
-        <h3>Biomasa renovable</h3>
-        <p>100% Pino Radiata de origen controlado. Combustible de carbono neutro, amigable con el medioambiente.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     CERTIFICACIONES
-     ══════════════════════════════════════════ -->
-<section class="certificaciones" id="certificaciones">
-  <div class="container">
-    <div class="section-header">
-      <h2>Datos del laboratorio</h2>
-      <p>Informe SCF-81995 emitido por Bureau Veritas / CESMEC. Norma NCh-ISO 17225/2:2017.</p>
-    </div>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <span class="cert-value">6,6%</span>
-        <div class="cert-param">Humedad (limite ≤10%)</div>
-        <span class="cert-badge-ok">Grado A1</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">0,5%</span>
-        <div class="cert-param">Cenizas (limite ≤0,7%)</div>
-        <span class="cert-badge-ok">Grado A1</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">98,1%</span>
-        <div class="cert-param">Durabilidad (min. 97,5%)</div>
-        <span class="cert-badge-ok">Grado A1</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">4,84</span>
-        <div class="cert-param">kWh/kg (min. 4,58)</div>
-        <span class="cert-badge-ok">Grado A1</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">690</span>
-        <div class="cert-param">kg/m³ densidad</div>
-        <span class="cert-badge-ok">Óptimo</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">0,4%</span>
-        <div class="cert-param">Finos (limite ≤1,0%)</div>
-        <span class="cert-badge-ok">Grado A1</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">6,2mm</span>
-        <div class="cert-param">Diámetro del pellet</div>
-        <span class="cert-badge-ok">Estándar</span>
-      </div>
-      <div class="cert-card">
-        <span class="cert-value">0</span>
-        <div class="cert-param">Metales pesados</div>
-        <span class="cert-badge-ok">No detectados</span>
-      </div>
-    </div>
-    <p class="cert-footer">Certificado por Bureau Veritas | Informe SCF-81995 | Norma NCh-ISO 17225/2:2017</p>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     PRECIOS
-     ══════════════════════════════════════════ -->
-<section class="precios" id="precios">
-  <div class="container">
-    <div class="section-header">
-      <h2>Precios claros, sin sorpresas</h2>
-      <p>Pedido mínimo 20 bolsas (300 kg). Precio por bolsa de 15kg.</p>
-    </div>
-    <div class="precios-grid">
-      <div class="precio-card destacado">
-        <div class="precio-rango">Precio por bolsa</div>
-        <div class="precio-valor"><sup>$</sup>3.990</div>
-        <div class="precio-unidad">por bolsa de 15 kg</div>
-        <div class="precio-detalle">Pedido de 20 bolsas = <strong>$79.800</strong><br />300 kg de pellet Grado A1</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     COMO FUNCIONA
-     ══════════════════════════════════════════ -->
-<section class="como-funciona" id="como-funciona">
-  <div class="container">
-    <div class="section-header">
-      <h2>Tu pedido en 4 pasos</h2>
-      <p>Rápido, coordinado y sin complicaciones.</p>
-    </div>
-    <div class="pasos">
-      <div class="paso">
-        <div class="paso-num">1</div>
-        <h3>Completa el formulario</h3>
-        <p>Indica la cantidad, tu direccion y la fecha que mejor te queda.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">2</div>
-        <h3>Confirmamos tu pedido</h3>
-        <p>Te contactamos por WhatsApp para confirmar los detalles y el pago.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">3</div>
-        <h3>Agendamos la entrega</h3>
-        <p>Coordinamos el turno (mañana 10-12hrs o tarde 14-18hrs) que prefieras.</p>
-      </div>
-      <div class="paso">
-        <div class="paso-num">4</div>
-        <h3>Recibes en tu casa</h3>
-        <p>Entrega a domicilio en Chillán y comunas cercanas: Bulnes, San Carlos, Pinto y Chillán Viejo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     FORMULARIO DE PEDIDO
-     ══════════════════════════════════════════ -->
-<section class="formulario" id="pedido">
-  <div class="container">
-    <div class="section-header">
-      <h2>Hacer mi pedido</h2>
-      <p>Completa el formulario y te confirmamos en menos de 24 horas.</p>
-    </div>
-    <div class="form-wrap">
-      <form id="formPedido" novalidate>
-        <div class="form-grid">
-
-          <div class="form-group">
-            <label for="nombre">Nombre completo *</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+    <section class="seccion seccion--productos" id="productos">
+      <div class="ancho">
+        <h2 data-modo="pedidos">Elige tu marca</h2>
+        <h2 data-modo="info">Dos marcas de pellet</h2>
+        <article class="producto revelar revelar--izq">
+          <div class="producto__foto"><img src="assets/fuego.webp" alt="" width="1800" height="652" loading="lazy"></div>
+          <div class="producto__datos">
+            <h3>AcoPellet</h3>
+            <dl class="ficha">
+              <div><dt>Peso</dt><dd>15 kg</dd></div>
+              <div><dt>Diámetro</dt><dd>6 mm</dd></div>
+              <div><dt>Madera</dt><dd>Pino radiata</dd></div>
+              <div><dt>Pallet</dt><dd>75 sacos</dd></div>
+            </dl>
+            <p class="producto__precio" data-precio="acopellet" data-modo="pedidos"></p>
+            <button class="boton" type="button" data-pedir-producto="acopellet" data-modo="pedidos">Pedir AcoPellet</button>
           </div>
-
-          <div class="form-group">
-            <label for="telefono">Teléfono / WhatsApp *</label>
-            <div class="input-prefix">
-              <span class="prefix">+56</span>
-              <input type="tel" id="telefono" name="telefono" placeholder="9 XXXX XXXX" required />
-            </div>
+        </article>
+        <article class="producto producto--invertido revelar revelar--der">
+          <div class="producto__foto"><img src="assets/pellet-fondo.webp" alt="" width="980" height="1066" loading="lazy"></div>
+          <div class="producto__datos">
+            <h3>Pellpac</h3>
+            <dl class="ficha">
+              <div><dt>Peso</dt><dd>15 kg</dd></div>
+              <div><dt>Fabricante</dt><dd>Pellets del Pacífico</dd></div>
+              <div><dt>Madera</dt><dd>Pino radiata</dd></div>
+              <div><dt>Pallet</dt><dd>75 sacos</dd></div>
+            </dl>
+            <p class="producto__precio" data-precio="pellpac" data-modo="pedidos"></p>
+            <button class="boton" type="button" data-pedir-producto="pellpac" data-modo="pedidos">Pedir Pellpac</button>
           </div>
+        </article>
+      </div>
+    </section>
 
-          <div class="form-group full">
-            <label for="email">Email (opcional)</label>
-            <input type="email" id="email" name="email" placeholder="tu@email.com" />
-          </div>
-
-          <div class="form-group full">
-            <label for="bolsas">Cantidad de bolsas (<span id="labelMinBolsas">mínimo 20</span>) *</label>
-            <input type="number" id="bolsas" name="bolsas" min="20" step="1" placeholder="Ej: 40" required />
-            <span class="form-error" id="errorBolsas">El pedido mínimo es de 20 bolsas (300 kg)</span>
-            <div class="calculadora" id="calculadora" style="display:none">
-              <div class="calc-item">
-                <span class="calc-label">Bolsas</span>
-                <span class="calc-value" id="calcBolsas">—</span>
-              </div>
-              <div class="calc-item">
-                <span class="calc-label">Precio/bolsa</span>
-                <span class="calc-value" id="calcPrecio">—</span>
-              </div>
-              <div class="calc-item">
-                <span class="calc-label">Kg totales</span>
-                <span class="calc-value" id="calcKg">—</span>
-              </div>
-              <div class="calc-item" id="calcEnvioRow" style="display:none">
-                <span class="calc-label">Despacho</span>
-                <span class="calc-value" id="calcEnvio">—</span>
-              </div>
-              <div class="calc-item calc-total">
-                <span class="calc-label">Total</span>
-                <span class="calc-value" id="calcTotal">—</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="fecha">Fecha de entrega *</label>
-            <input type="date" id="fecha" name="fecha" required />
-          </div>
-
-          <div class="form-group">
-            <label for="turno">Turno *</label>
-            <select id="turno" name="turno" required>
-              <option value="">Elegir turno...</option>
-              <option value="Mañana (10-12hrs)">Mañana (10 - 12hrs)</option>
-              <option value="Tarde (14-18hrs)">Tarde (14 - 18hrs)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="direccion">Dirección *</label>
-            <input type="text" id="direccion" name="direccion" placeholder="Calle y número" required />
-          </div>
-
-          <div class="form-group">
-            <label for="localidad">Ciudad / Localidad *</label>
-            <select id="localidad" name="localidad" required>
-              <option value="">Seleccionar ciudad...</option>
-              <option value="Chillán">Chillán</option>
-              <option value="Chillán Viejo">Chillán Viejo</option>
-              <option value="Bulnes">Bulnes</option>
-              <option value="Coihueco">Coihueco</option>
-              <option value="Pinto">Pinto</option>
-              <option value="San Carlos">San Carlos</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label for="pago">Método de pago *</label>
-            <select id="pago" name="pago" required>
-              <option value="">Seleccionar...</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia bancaria">Transferencia bancaria</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label for="comentarios">Comentarios adicionales</label>
-            <textarea id="comentarios" name="comentarios" placeholder="Acceso especial, referencias, etc."></textarea>
-          </div>
-
-          <div class="hp-field" aria-hidden="true">
-            <label for="hp_name">No completar</label>
-            <input type="text" id="hp_name" name="hp_name" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="form-group full">
-            <button type="submit" class="btn btn-primary btn-submit" id="btnSubmit">
-              Enviar pedido
-            </button>
-            <div class="form-msg" id="formMsg"></div>
-          </div>
-
+    <section class="zonas" id="zonas" aria-labelledby="titulo-zonas">
+      <div class="zonas__fondo" data-deco aria-hidden="true"><img id="zonas-imagen" src="assets/pellet-fondo.webp" alt="" width="980" height="1066" loading="lazy"></div>
+      <div class="ancho zonas__grilla">
+        <div class="zonas__texto">
+          <h2 id="titulo-zonas">Llegamos a tu puerta.</h2>
+          <p data-modo="pedidos">Toca tu comuna para pedir con despacho. Si prefieres, retira en tienda, sin mínimo de sacos.</p>
+          <p data-modo="info">Despacho desde <span data-minimo>30</span> sacos en estas comunas:</p>
+          <ul class="comunas" data-lista-comunas></ul>
         </div>
-      </form>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════════
-     CONTACTO
-     ══════════════════════════════════════════ -->
-<section class="contacto" id="contacto">
-  <div class="container">
-    <div class="contacto-inner">
-      <div class="contacto-info">
-        <h2>También puedes escribirnos directo</h2>
-        <p>Si tienes dudas sobre el producto, precios mayoristas o quieres coordinar una entrega grande, escríbenos por WhatsApp y te respondemos rápido.</p>
-        <a id="waContactoBtn" href="#" class="wa-btn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Escribirnos por WhatsApp
-        </a>
-        <p class="wa-numero">+56 9 9106 3529</p>
+        <form class="calculadora" id="calculadora">
+          <h2>¿Cuánto necesitas?</h2>
+          <div class="calculadora__campos">
+            <label class="campo">Sacos por semana<input id="sacos-semana" type="number" inputmode="numeric" min="1" value="5"></label>
+            <label class="campo">Semanas<input id="semanas" type="number" inputmode="numeric" min="1" value="8"></label>
+          </div>
+          <p class="calculadora__resultado" aria-live="polite">Necesitas <output id="resultado-sacos">40 sacos</output></p>
+          <p class="error" id="error-calculadora" hidden></p>
+          <button class="boton boton--oscuro" type="submit" data-modo="pedidos">Usar esta cantidad</button>
+        </form>
       </div>
-      <div class="contacto-cards">
-        <div class="contact-card">
-          <div class="contact-icon">📦</div>
-          <div>
-            <h4>Pedido mínimo</h4>
-            <p>20 bolsas de 15 kg (300 kg en total)</p>
-          </div>
-        </div>
-        <div class="contact-card">
-          <div class="contact-icon">🕐</div>
-          <div>
-            <h4>Horarios de entrega</h4>
-            <p>Mañana: 10 a 12hrs — Tarde: 14 a 18hrs</p>
-          </div>
-        </div>
-        <div class="contact-card">
-          <div class="contact-icon">🏅</div>
-          <div>
-            <h4>Certificación</h4>
-            <p>Grado A1 — Bureau Veritas / CESMEC</p>
-          </div>
+    </section>
+
+    <section class="seccion" id="preguntas">
+      <div class="ancho preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <div class="preguntas__lista">
+          <details><summary>¿Cuál es el pedido mínimo?</summary><p>El despacho es desde <span data-minimo>30</span> sacos de 15 kg, es decir, <span data-minimo-kg>450</span> kg.<span data-modo="pedidos"> Si retiras en tienda, no hay mínimo.</span></p></details>
+          <details data-modo="pedidos"><summary>¿Puedo retirar en tienda?</summary><p>Sí. Elige «Retiro en tienda» al armar tu pedido y te confirmamos el lugar y el horario por WhatsApp.</p></details>
+          <details data-modo="pedidos"><summary>¿Cuándo llega mi pedido?</summary><p>Eliges fecha y turno, y te los confirmamos por WhatsApp. No despachamos el mismo día.</p></details>
+          <details><summary>¿Cómo pago?</summary><p>Por transferencia o en efectivo<span data-modo="pedidos">; lo eliges al revisar tu pedido</span>.</p></details>
+          <details><summary>¿Venden a negocios?</summary><p>Sí. Puedes pedir por saco o por pallet de <span data-pallet>75</span> sacos.</p></details>
+          <details data-modo="info"><summary>¿Cómo me entero de la preventa 2027?</summary><p>Escríbenos por WhatsApp y te avisamos cuando abra.</p></details>
+          <details data-modo="pedidos"><summary>¿Mi pedido queda listo al enviar el mensaje?</summary><p>Queda confirmado cuando te respondamos por WhatsApp.</p></details>
         </div>
       </div>
+    </section>
+
+    <section class="final" aria-labelledby="titulo-final">
+      <img class="final__foto" src="assets/living.webp" alt="" width="928" height="1152" loading="lazy">
+      <div class="ancho final__contenido">
+        <h2 id="titulo-final">¿Queda poco pellet?</h2>
+        <button class="boton boton--grande" type="button" data-abrir-pedido="1" data-modo="pedidos">Arma tu pedido</button>
+        <a class="boton boton--grande" data-enlace-preventa target="_blank" rel="noopener" data-modo="info">Avísame de la preventa</a>
+        <a class="final__enlace" data-enlace-preventa data-modo="pedidos" target="_blank" rel="noopener">Avísame de la preventa 2027</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <img src="assets/logo-apilado-oscuro.svg" alt="Pellet Xpress" width="170" height="61" loading="lazy">
+      <nav aria-label="Pie de página"><a href="#como-pedir" data-modo="pedidos">Cómo pedir</a><a href="#productos">Productos</a><a href="#zonas">Zonas</a><a href="#preguntas">Preguntas</a></nav>
+      <div class="pie__contacto">
+        <a id="enlace-pie" target="_blank" rel="noopener"></a>
+        <a id="instagram-pie" target="_blank" rel="noopener"></a>
+        <small data-prueba data-modo="pedidos">Condiciones de compra y datos legales por completar.</small>
+        <small>La imagen del living fue creada con IA.</small>
+      </div>
     </div>
-  </div>
-</section>
+  </footer>
 
+  <dialog class="dialogo" id="dialogo-pedido" aria-labelledby="titulo-paso">
+    <form class="asistente" id="asistente" novalidate>
+      <header class="asistente__cabeza">
+        <img src="assets/logo-linea-claro.svg" alt="" width="170" height="15">
+        <span id="texto-paso"></span>
+        <button class="cerrar" type="button" id="cerrar-pedido" aria-label="Cerrar pedido">×</button>
+      </header>
+      <div class="progreso" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 id="titulo-paso" tabindex="-1"></h2>
 
-<!-- ══════════════════════════════════════════
-     FOOTER
-     ══════════════════════════════════════════ -->
-<footer>
-  <div class="container">
-    <p><strong>Pellet Premium</strong> — Pellets de biomasa Grado A1 certificados</p>
-    <p style="margin-top:8px">Producto: AcoPellet 15kg | Certificado Bureau Veritas, informe SCF-81995</p>
-    <p style="margin-top:8px">Entrega en Chillán, Bulnes, San Carlos, Pinto y Chillán Viejo — Región de Ñuble</p>
-  </div>
-</footer>
+      <section data-paso="1">
+        <fieldset class="campo"><legend>Producto</legend><div class="opciones" data-opciones-producto></div></fieldset>
+        <fieldset class="campo"><legend>Cantidad de sacos</legend><div class="cantidades" data-cantidades></div>
+          <label class="campo campo--otra" hidden data-otra>Otra cantidad<input type="number" inputmode="numeric" step="1" data-campo="cantidadOtra"></label>
+          <small>75 sacos corresponden a un pallet.</small>
+        </fieldset>
+      </section>
 
+      <section data-paso="2" hidden>
+        <fieldset class="campo"><legend>Entrega</legend><div class="dos-opciones" data-entrega></div></fieldset>
+        <label class="campo" data-solo="despacho">Comuna<select data-campo="comuna"></select></label>
+        <dl class="cuentas cuentas--simple" data-solo="despacho" data-despacho></dl>
+        <p class="nota nota--retiro" data-solo="retiro" id="texto-retiro" hidden></p>
+        <label class="campo"><span id="etiqueta-fecha">Fecha de entrega</span><input type="date" data-campo="fecha" required></label>
+        <fieldset class="campo"><legend>Turno</legend><div class="opciones opciones--dos" data-opciones-turno></div></fieldset>
+      </section>
 
-<!-- ══════════════════════════════════════════
-     BOTON WHATSAPP FLOTANTE
-     ══════════════════════════════════════════ -->
-<a id="waFloatBtn" href="#" class="wa-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-</a>
+      <section data-paso="3" hidden>
+        <label class="campo">Nombre completo<input data-campo="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+        <label class="campo">Teléfono / WhatsApp<span class="prefijo"><span>+56</span><input data-campo="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9 XXXX XXXX" required></span></label>
+        <label class="campo">Email (opcional)<input data-campo="email" type="email" autocomplete="email" placeholder="tu@email.com"></label>
+        <label class="campo" data-solo="despacho">Dirección<input data-campo="direccion" autocomplete="street-address" placeholder="Calle y número" required></label>
+        <label class="campo">Comentarios (opcional)<input data-campo="comentarios" placeholder="Acceso especial, referencias, etc."></label>
+      </section>
 
+      <section data-paso="4" hidden>
+        <dl class="cuentas cuentas--resumen" data-resumen></dl>
+        <fieldset class="campo"><legend>Método de pago</legend><div class="opciones opciones--dos" data-opciones-pago></div></fieldset>
+      </section>
 
-<!-- ══════════════════════════════════════════
-     JAVASCRIPT
-     ══════════════════════════════════════════ -->
-<script>
-  // ── Menu hamburguesa ──
-  const hamburger  = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-  hamburger.addEventListener('keydown', e => { if (e.key === 'Enter') mobileMenu.classList.toggle('open'); });
-  function cerrarMenu() { mobileMenu.classList.remove('open'); }
+      <section data-paso="5" hidden>
+        <p class="mensaje" id="mensaje-final"></p>
+        <p class="nota">Al abrir WhatsApp, toca enviar. Tu pedido queda confirmado cuando te respondamos.</p>
+        <button class="boton boton--claro" type="button" id="copiar-mensaje">Copiar mensaje</button>
+      </section>
 
-  // ── Links de WhatsApp ──
-  function buildWaUrl(msg) {
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg || WA_MSG_TEMPLATE);
-  }
-  document.getElementById('waFloatBtn').href    = buildWaUrl(WA_MSG_TEMPLATE);
-  document.getElementById('waContactoBtn').href = buildWaUrl(WA_MSG_TEMPLATE);
+      <p class="error" id="error-asistente" role="alert" hidden></p>
+      <footer class="asistente__pie">
+        <button class="boton boton--claro" type="button" id="volver">Volver</button>
+        <button class="boton" type="submit" id="siguiente">Continuar</button>
+        <a class="boton" id="abrir-whatsapp" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a>
+      </footer>
+    </form>
+  </dialog>
 
-  // ── Fecha minima en el formulario ──
-  const inputFecha = document.getElementById('fecha');
-  const hoy = new Date();
-  const yyyy = hoy.getFullYear();
-  const mm   = String(hoy.getMonth() + 1).padStart(2, '0');
-  const dd   = String(hoy.getDate()).padStart(2, '0');
-  inputFecha.min = `${yyyy}-${mm}-${dd}`;
-
-  // ── Calculadora de precio ──
-  const inputBolsas     = document.getElementById('bolsas');
-  const selectLocalidad = document.getElementById('localidad');
-  const calculadora     = document.getElementById('calculadora');
-  const calcBolsas      = document.getElementById('calcBolsas');
-  const calcPrecio      = document.getElementById('calcPrecio');
-  const calcKg          = document.getElementById('calcKg');
-  const calcEnvioRow    = document.getElementById('calcEnvioRow');
-  const calcEnvio       = document.getElementById('calcEnvio');
-  const calcTotal       = document.getElementById('calcTotal');
-  const errorBolsas     = document.getElementById('errorBolsas');
-  const labelMinBolsas  = document.getElementById('labelMinBolsas');
-
-  const CIUDADES_ENVIO = ['Bulnes', 'Coihueco', 'San Carlos', 'Pinto'];
-  const COSTO_ENVIO    = 10000;
-
-  function formatPeso(n) {
-    return '$' + Number(n).toLocaleString('es-CL');
-  }
-
-  function getZona() {
-    const ciudad     = selectLocalidad.value;
-    const tieneEnvio = CIUDADES_ENVIO.includes(ciudad);
-    return {
-      tieneEnvio,
-      minBolsas:  tieneEnvio ? 50 : 20,
-      costoEnvio: tieneEnvio ? COSTO_ENVIO : 0,
-    };
-  }
-
-  function actualizarCalculadora() {
-    const cantidad = parseInt(inputBolsas.value, 10);
-    const zona     = getZona();
-
-    labelMinBolsas.textContent = 'mínimo ' + zona.minBolsas;
-    errorBolsas.textContent    = zona.tieneEnvio
-      ? 'El pedido mínimo para esta zona es de 50 bolsas (750 kg)'
-      : 'El pedido mínimo es de 20 bolsas (300 kg)';
-
-    if (!cantidad || cantidad < 1) {
-      calculadora.style.display = 'none';
-      errorBolsas.classList.remove('visible');
-      return;
-    }
-
-    if (cantidad < zona.minBolsas) {
-      calculadora.style.display = 'none';
-      errorBolsas.classList.add('visible');
-      return;
-    }
-
-    errorBolsas.classList.remove('visible');
-    const precio = 3990;
-    const kg     = cantidad * 15;
-    const total  = precio * cantidad + zona.costoEnvio;
-
-    calcBolsas.textContent = cantidad;
-    calcPrecio.textContent = formatPeso(precio);
-    calcKg.textContent     = kg + ' kg';
-
-    if (zona.tieneEnvio) {
-      calcEnvio.textContent      = formatPeso(zona.costoEnvio);
-      calcEnvioRow.style.display = '';
-    } else {
-      calcEnvioRow.style.display = 'none';
-    }
-
-    calcTotal.textContent     = formatPeso(total);
-    calculadora.style.display = 'flex';
-  }
-
-  inputBolsas.addEventListener('input', actualizarCalculadora);
-  selectLocalidad.addEventListener('change', actualizarCalculadora);
-
-  // ── Envio del formulario ──
-  const form      = document.getElementById('formPedido');
-  const btnSubmit = document.getElementById('btnSubmit');
-  const formMsg   = document.getElementById('formMsg');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    if (document.getElementById('hp_name').value) return;
-
-    const cantidad    = parseInt(inputBolsas.value, 10);
-    const zonaSubmit  = getZona();
-    if (!cantidad || cantidad < zonaSubmit.minBolsas) {
-      errorBolsas.classList.add('visible');
-      inputBolsas.focus();
-      return;
-    }
-
-    const telefonoRaw = document.getElementById('telefono').value.trim().replace(/\s/g, '');
-    if (!/^9\d{8}$/.test(telefonoRaw)) {
-      formMsg.className = 'form-msg err';
-      formMsg.textContent = 'Ingresa un teléfono válido: 9 seguido de 8 dígitos (ej: 9 8765 4321).';
-      return;
-    }
-
-    const precio = 3990;
-    const envio  = zonaSubmit.costoEnvio;
-    const total  = precio * cantidad + envio;
-    const datos  = {
-      nombre:      document.getElementById('nombre').value.trim(),
-      telefono:    '+56 ' + telefonoRaw,
-      email:       document.getElementById('email').value.trim(),
-      bolsas:      cantidad,
-      precio:      precio,
-      envio:       envio,
-      total:       total,
-      fecha:       document.getElementById('fecha').value,
-      turno:       document.getElementById('turno').value,
-      pago:        document.getElementById('pago').value,
-      direccion:   document.getElementById('direccion').value.trim(),
-      localidad:   document.getElementById('localidad').value.trim(),
-      comentarios: document.getElementById('comentarios').value.trim(),
-    };
-
-    if (!datos.nombre || !datos.fecha || !datos.turno || !datos.pago || !datos.direccion || !datos.localidad) {
-      formMsg.className = 'form-msg err';
-      formMsg.textContent = 'Por favor completa todos los campos obligatorios.';
-      return;
-    }
-
-    btnSubmit.disabled = true;
-    btnSubmit.textContent = 'Enviando...';
-    formMsg.className = 'form-msg';
-
-    try {
-      const payload = {
-        access_key: 'a0b535e0-84ef-4633-bb0d-7b7f780a860b',
-        subject:    `Nuevo pedido — ${datos.nombre} (${datos.bolsas} bolsas)`,
-        from_name:  'Pellet Premium Web',
-        name:       datos.nombre,
-        phone:      datos.telefono,
-        email:      datos.email || 'No indicado',
-        message: [
-          `Bolsas: ${datos.bolsas} x 15kg`,
-          `Precio/bolsa: $${datos.precio.toLocaleString('es-CL')}`,
-          datos.envio > 0 ? `Despacho: $${datos.envio.toLocaleString('es-CL')}` : null,
-          `TOTAL: $${datos.total.toLocaleString('es-CL')}`,
-          `Pago: ${datos.pago}`,
-          `Fecha: ${datos.fecha} — ${datos.turno}`,
-          `Direccion: ${datos.direccion}, ${datos.localidad}`,
-          datos.comentarios ? `Comentarios: ${datos.comentarios}` : null,
-        ].filter(Boolean).join('\n'),
-      };
-
-      const resp   = await fetch('https://api.web3forms.com/submit', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify(payload),
-      });
-      const result = await resp.json();
-
-      if (result.success) {
-        formMsg.className = 'form-msg ok';
-        formMsg.textContent = '¡Pedido recibido! Te contactamos en menos de 24 horas para confirmar.';
-        form.reset();
-        calculadora.style.display = 'none';
-      } else {
-        throw new Error(result.message || 'Error desconocido');
-      }
-    } catch (err) {
-      console.error(err);
-      formMsg.className = 'form-msg err';
-      formMsg.textContent = 'Hubo un problema al enviar. Escríbenos directamente por WhatsApp.';
-    } finally {
-      btnSubmit.disabled = false;
-      btnSubmit.textContent = 'Enviar pedido';
-    }
-  });
-</script>
-
+  <script src="app.js?v=14"></script>
+  <script src="movimiento.js?v=14"></script>
 </body>
 </html>
