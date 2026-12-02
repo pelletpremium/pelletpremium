@@ -62,8 +62,7 @@
       const entra = tramo(e, 0.1, 0.7);
       halo.style.opacity = entra;
       producto.style.opacity = entra;
-      producto.style.transform = `translateY(${(1 - entra) * 90 - p * 24}px) scale(${0.86 + entra * 0.14})`;
-      producto.style.backgroundPosition = `${35 + p * 30}% 58%`;
+      producto.style.transform = `translateY(${(1 - entra) * 90}px) scale(${0.86 + entra * 0.14})`;
       // En celular el título va arriba de la palabra, así que aparece primero.
       const a = innerWidth <= 980 ? tramo(e, 0.08, 0.4) : tramo(e, 0.4, 0.8), b = tramo(e, 0.5, 0.9);
       izq.style.opacity = a;
