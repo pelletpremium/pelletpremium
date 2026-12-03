@@ -110,13 +110,16 @@
       <div class="ancho portada__grilla">
         <div class="portada__texto">
           <h1><span class="h1__tema">Pellet a domicilio en Chillán</span> Tu pellet, <em>sin vueltas.</em></h1>
-          <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo, y desde un pallet en las otras comunas<span class="solo-ancho" data-modo="pedidos">, o lo retiras en tienda en la cantidad que necesites</span>.</p>
+          <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo, y desde un pallet en las otras comunas. También puedes retirar desde un saco en tienda.</p>
         </div>
 
         <form class="tarjeta-pedido" id="consulta-stock" data-modo="info" aria-labelledby="titulo-consulta">
-          <h2 id="titulo-consulta">Consulta stock y reparto</h2>
-          <p>Te confirmamos por WhatsApp si hay sacos y cuándo podemos repartir.</p>
+          <h2 id="titulo-consulta">Consulta disponibilidad</h2>
+          <p>Elige reparto a domicilio o retiro en tienda. Te confirmamos el stock y el horario por WhatsApp.</p>
           <label class="campo">Marca<select name="marca" required></select></label>
+          <label class="campo">¿Cómo quieres recibir tus sacos?
+            <select name="entrega"><option value="despacho">Reparto a domicilio</option><option value="retiro">Retiro en tienda (desde 1 saco)</option></select>
+          </label>
           <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
           <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
           <label class="campo">Día preferido (opcional)<input name="dia" type="date"></label>
@@ -240,8 +243,8 @@
       <div class="ancho preguntas">
         <h2>Preguntas frecuentes</h2>
         <div class="preguntas__lista">
-          <details><summary>¿Cuál es el pedido mínimo?</summary><p>En Chillán y Chillán Viejo despachamos desde <span data-minimo>30</span> sacos de 15 kg, es decir, <span data-minimo-kg>450</span> kg. En Bulnes, Coihueco, Pinto y San Carlos, desde un pallet de <span data-pallet>75</span> sacos.<span data-modo="pedidos"> Si retiras en tienda, no hay mínimo.</span></p></details>
-          <details data-modo="pedidos"><summary>¿Puedo retirar en tienda?</summary><p>Sí. Elige «Retiro en tienda» al armar tu pedido y te confirmamos el lugar y el horario por WhatsApp.</p></details>
+          <details><summary>¿Cuál es el pedido mínimo?</summary><p>En Chillán y Chillán Viejo despachamos desde <span data-minimo>30</span> sacos de 15 kg, es decir, <span data-minimo-kg>450</span> kg. En Bulnes, Coihueco, Pinto y San Carlos, desde un pallet de <span data-pallet>75</span> sacos. Para retiro en tienda puedes llevar desde un saco.</p></details>
+          <details><summary>¿Puedo retirar en tienda?</summary><p>Sí. Elige «Retiro en tienda» al armar tu pedido y te confirmamos el lugar y el horario por WhatsApp.</p></details>
           <details data-modo="pedidos"><summary>¿Cuándo llega mi pedido?</summary><p>Eliges fecha y turno, y te los confirmamos por WhatsApp. No despachamos el mismo día.</p></details>
           <details><summary>¿Cómo pago?</summary><p>Por transferencia o en efectivo<span data-modo="pedidos">; lo eliges al revisar tu pedido</span>.</p></details>
           <details><summary>¿Venden a negocios?</summary><p>Sí. Puedes pedir por saco o por pallet de <span data-pallet>75</span> sacos.</p></details>
@@ -256,7 +259,7 @@
       <div class="ancho final__contenido">
         <h2 id="titulo-final">¿Queda poco pellet?</h2>
         <button class="boton boton--grande" type="button" data-abrir-pedido="1" data-modo="pedidos">Arma tu pedido</button>
-        <a class="boton boton--grande" href="#consulta-stock" data-modo="info">Consultar stock y reparto</a>
+        <a class="boton boton--grande" href="#consulta-stock" data-modo="info">Consultar disponibilidad</a>
         <a class="final__enlace" data-enlace-preventa data-modo="pedidos" target="_blank" rel="noopener">Avísame de la preventa 2027</a>
       </div>
     </section>
@@ -331,7 +334,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
   <script src="movimiento.js?v=18"></script>
 </body>
 </html>

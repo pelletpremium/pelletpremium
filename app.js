@@ -238,23 +238,29 @@
 
   function iniciarConsulta() {
     const formulario = $("#consulta-stock");
-    const { marca, zona, sacos, dia, turno } = formulario.elements;
+    const { marca, entrega, zona, sacos, dia, turno } = formulario.elements;
     marca.append(...Object.values(D.productos).map((p) => new Option(p.nombre, p.nombre)));
     zona.append(...Object.keys(D.comunas).map((c) => new Option(c, c)));
     turno.append(...Object.entries(D.turnos).map(([nombre, t]) => new Option(nombre + " (" + t.horario + ")", nombre)));
-    dia.min = fechaEn(D.diasMinimos.despacho);
-    const actualizarMinimo = () => {
-      const minimo = D.comunas[zona.value]?.minimo ?? D.pedidoMinimo;
+    const actualizarEntrega = () => {
+      const retiro = entrega.value === "retiro";
+      zona.disabled = retiro;
+      zona.closest("label").hidden = retiro;
+      dia.min = fechaEn(D.diasMinimos[entrega.value]);
+      const minimo = retiro ? 1 : (D.comunas[zona.value]?.minimo ?? D.pedidoMinimo);
       sacos.min = String(minimo);
-      sacos.placeholder = "Desde " + minimo + " sacos";
+      sacos.placeholder = minimo === 1 ? "Desde 1 saco" : "Desde " + minimo + " sacos";
     };
-    zona.addEventListener("change", actualizarMinimo);
-    actualizarMinimo();
+    entrega.addEventListener("change", actualizarEntrega);
+    zona.addEventListener("change", actualizarEntrega);
+    actualizarEntrega();
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
       const cuando = dia.value ? " el " + fechaLegible(dia.value) : "";
       const horario = turno.value ? " en la " + turno.value.toLowerCase() : "";
-      const mensaje = `Hola Pellet Xpress, ¿tienen ${sacos.value} sacos de ${marca.value}? ¿Hay reparto a ${zona.value}${cuando}${horario}?`;
+      const consulta = entrega.value === "retiro" ? "¿Puedo retirar en tienda" : "¿Hay reparto a " + zona.value;
+      const unidad = sacos.valueAsNumber === 1 ? "saco" : "sacos";
+      const mensaje = `Hola Pellet Xpress, ¿tienen ${sacos.value} ${unidad} de ${marca.value}? ${consulta}${cuando}${horario}?`;
       window.location.assign(wa(mensaje));
     });
   }
