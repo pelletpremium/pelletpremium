@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pellet a domicilio en Chillán | Pellet Xpress</title>
-  <meta name="description" content="Pellet AcoPellet y Pellpac en sacos de 15 kg, con despacho desde 30 sacos en Chillán, Chillán Viejo, Bulnes, Coihueco, Pinto y San Carlos. Escríbenos por WhatsApp.">
+  <meta name="description" content="Pellet AcoPellet y Pellpac en sacos de 15 kg. Despacho desde 30 sacos en Chillán y Chillán Viejo, y desde un pallet en Bulnes, Coihueco, Pinto y San Carlos.">
   <meta property="og:title" content="Pellet Xpress | Venta y despacho de pellet en Chillán">
   <meta property="og:description" content="Pellet en sacos de 15 kg y pallets, con despacho en Chillán y alrededores.">
   <meta property="og:type" content="website">
@@ -74,8 +74,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/montserrat.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fuego.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=17">
-  <script src="datos.js?v=17"></script>
+  <link rel="stylesheet" href="estilos.css?v=18">
+  <script src="datos.js?v=18"></script>
   <script>
     // Se decide antes de dibujar la página, para que no parpadee la otra versión.
     (() => {
@@ -110,7 +110,7 @@
       <div class="ancho portada__grilla">
         <div class="portada__texto">
           <h1><span class="h1__tema">Pellet a domicilio en Chillán</span> Tu pellet, <em>sin vueltas.</em></h1>
-          <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos<span class="solo-ancho" data-modo="pedidos">, o lo retiras en tienda en la cantidad que necesites</span>.</p>
+          <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo, y desde un pallet en las otras comunas<span class="solo-ancho" data-modo="pedidos">, o lo retiras en tienda en la cantidad que necesites</span>.</p>
         </div>
 
         <div class="tarjeta-pedido" data-modo="info">
@@ -140,6 +140,7 @@
           <label class="campo" data-solo="despacho">Comuna
             <select data-campo="comuna"></select>
           </label>
+          <p class="nota" data-aviso-minimo aria-live="polite" hidden></p>
           <dl class="cuentas" data-cuentas></dl>
           <button class="boton" type="submit">Continuar pedido</button>
           <p class="tarjeta-pedido__ayuda">¿Dudas? <a data-enlace-consulta target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
@@ -156,7 +157,7 @@
         </div>
         <div class="brasa__palabra" id="brasa-producto" aria-hidden="true">PELLET</div>
         <div class="brasa__texto brasa__texto--der" id="brasa-der">
-          <p>Despacho desde <span data-minimo>30</span> sacos hasta pallets de 75.<span data-modo="pedidos"> Si lo retiras, llevas los que necesites.</span></p>
+          <p>Despacho desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo. En las otras comunas, desde un pallet de <span data-pallet>75</span>.<span data-modo="pedidos"> Si lo retiras, llevas los que necesites.</span></p>
         </div>
       </div>
     </section>
@@ -213,7 +214,7 @@
         <div class="zonas__texto">
           <h2 id="titulo-zonas">Llegamos a tu puerta.</h2>
           <p data-modo="pedidos">Toca tu comuna para pedir con despacho. Si prefieres, retira en tienda, sin mínimo de sacos.</p>
-          <p data-modo="info">Despacho desde <span data-minimo>30</span> sacos en estas comunas:</p>
+          <p data-modo="info">Busca tu comuna y mira desde cuántos sacos despachamos:</p>
           <ul class="comunas" data-lista-comunas></ul>
         </div>
         <form class="calculadora" id="calculadora">
@@ -233,7 +234,7 @@
       <div class="ancho preguntas">
         <h2>Preguntas frecuentes</h2>
         <div class="preguntas__lista">
-          <details><summary>¿Cuál es el pedido mínimo?</summary><p>El despacho es desde <span data-minimo>30</span> sacos de 15 kg, es decir, <span data-minimo-kg>450</span> kg.<span data-modo="pedidos"> Si retiras en tienda, no hay mínimo.</span></p></details>
+          <details><summary>¿Cuál es el pedido mínimo?</summary><p>En Chillán y Chillán Viejo despachamos desde <span data-minimo>30</span> sacos de 15 kg, es decir, <span data-minimo-kg>450</span> kg. En Bulnes, Coihueco, Pinto y San Carlos, desde un pallet de <span data-pallet>75</span> sacos.<span data-modo="pedidos"> Si retiras en tienda, no hay mínimo.</span></p></details>
           <details data-modo="pedidos"><summary>¿Puedo retirar en tienda?</summary><p>Sí. Elige «Retiro en tienda» al armar tu pedido y te confirmamos el lugar y el horario por WhatsApp.</p></details>
           <details data-modo="pedidos"><summary>¿Cuándo llega mi pedido?</summary><p>Eliges fecha y turno, y te los confirmamos por WhatsApp. No despachamos el mismo día.</p></details>
           <details><summary>¿Cómo pago?</summary><p>Por transferencia o en efectivo<span data-modo="pedidos">; lo eliges al revisar tu pedido</span>.</p></details>
@@ -289,6 +290,7 @@
       <section data-paso="2" hidden>
         <fieldset class="campo"><legend>Entrega</legend><div class="dos-opciones" data-entrega></div></fieldset>
         <label class="campo" data-solo="despacho">Comuna<select data-campo="comuna"></select></label>
+        <p class="nota" data-aviso-minimo aria-live="polite" hidden></p>
         <dl class="cuentas cuentas--simple" data-solo="despacho" data-despacho></dl>
         <p class="nota nota--retiro" data-solo="retiro" id="texto-retiro" hidden></p>
         <label class="campo"><span id="etiqueta-fecha">Fecha de entrega</span><input type="date" data-campo="fecha" required></label>
@@ -323,7 +325,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=17"></script>
-  <script src="movimiento.js?v=17"></script>
+  <script src="app.js?v=18"></script>
+  <script src="movimiento.js?v=18"></script>
 </body>
 </html>

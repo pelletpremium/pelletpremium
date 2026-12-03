@@ -16,10 +16,10 @@ window.PELLET_DATOS = {
   comunas: {
     "Chillán": { despacho: null },
     "Chillán Viejo": { despacho: null },
-    "Bulnes": { despacho: null },
-    "Coihueco": { despacho: null },
-    "Pinto": { despacho: null },
-    "San Carlos": { despacho: null },
+    "Bulnes": { minimo: 75, despacho: null },
+    "Coihueco": { minimo: 75, despacho: null },
+    "Pinto": { minimo: 75, despacho: null },
+    "San Carlos": { minimo: 75, despacho: null },
   },
   retiro: {
     direccion: null,

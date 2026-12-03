@@ -47,9 +47,12 @@
   }
   const telefonoLimpio = () => estado.telefono.replace(/\D/g, "").replace(/^56(?=9\d{8}$)/, "");
   const minimo = () => (esRetiro() ? D.retiro.minimo ?? D.pedidoMinimo : D.comunas[estado.comuna]?.minimo ?? D.pedidoMinimo);
-  // Siempre 3 cantidades + «Otra»: el retiro parte en su propio mínimo.
+  const pallets = (n) => `${n / D.sacosPorPallet} ${n === D.sacosPorPallet ? "pallet" : "pallets"}`;
+  const minimoComuna = (c) => { const m = D.comunas[c].minimo ?? D.pedidoMinimo; return m % D.sacosPorPallet ? sacos(m) : `${pallets(m)} (${sacos(m).replace(" ", "\u00a0")})`; };
+  // Siempre 3 cantidades + «Otra»: el retiro y las comunas que parten en un pallet tienen las suyas.
   const cantidades = () => {
     const base = D.retiro.minimo ?? D.pedidoMinimo;
+    if (!esRetiro() && minimo() >= D.sacosPorPallet) return [1, 2, 3].map((n) => n * D.sacosPorPallet).concat("otra");
     return esRetiro() && base < D.pedidoMinimo ? [base, 10, D.pedidoMinimo, "otra"] : [D.pedidoMinimo, 50, D.sacosPorPallet, "otra"];
   };
   // Al cambiar la entrega: sube la cantidad si no alcanza el mínimo. Devuelve true si la cambió.
@@ -106,7 +109,7 @@
       $$("button", c).forEach((b, n) => {
         const v = lista[n];
         b.dataset.valor = v;
-        const detalle = v === "otra" ? "elige" : v === D.sacosPorPallet ? "1 pallet" : `${v * D.kgPorSaco} kg`;
+        const detalle = v === "otra" ? "elige" : v % D.sacosPorPallet === 0 ? pallets(v) : `${v * D.kgPorSaco} kg`;
         b.replaceChildren(crear("span", { textContent: v === "otra" ? "Otra" : v }), crear("small", { textContent: detalle }));
         b.setAttribute("aria-label", v === "otra" ? "Otra cantidad" : `${sacos(v)}, ${detalle}`);
         b.setAttribute("aria-pressed", String(v === "otra" ? estado.otra : !estado.otra && v === estado.cantidad));
@@ -130,6 +133,10 @@
     marcar("[data-opciones-turno]", estado.turno);
     marcar("[data-opciones-pago]", estado.pago);
     $$("[data-solo]").forEach((e) => { e.hidden = e.dataset.solo !== estado.entrega; });
+    $$("[data-aviso-minimo]").forEach((e) => {
+      e.hidden = esRetiro() || !estado.comuna || minimo() === D.pedidoMinimo;
+      e.textContent = e.hidden ? "" : `A ${estado.comuna} despachamos desde ${minimoComuna(estado.comuna)}.`;
+    });
     $("#etiqueta-fecha").textContent = esRetiro() ? "Fecha de retiro" : "Fecha de entrega";
     const lugar = D.retiro.direccion ? `Retiras en ${D.retiro.direccion}.` : "Te confirmamos la dirección de retiro por WhatsApp.";
     $("#texto-retiro").textContent = lugar + (D.retiro.horario ? ` Horario: ${D.retiro.horario}.` : "");
@@ -250,8 +257,9 @@
     $$("[data-minimo]").forEach((e) => { e.textContent = D.pedidoMinimo; });
     $$("[data-minimo-kg]").forEach((e) => { e.textContent = D.pedidoMinimo * D.kgPorSaco; });
     $("[data-lista-comunas]").append(...Object.entries(D.comunas).map(([c, { despacho }]) => {
-      if (informativa) return crear("li", { textContent: c });
-      const b = crear("button", { type: "button" }, [crear("span", { textContent: c }), crear("small", { textContent: despacho === 0 ? "Despacho sin costo" : despacho == null ? "Despacho por confirmar" : `Despacho ${pesos(despacho)}` })]);
+      const desde = `Desde ${minimoComuna(c)}`;
+      if (informativa) return crear("li", {}, [crear("span", { textContent: c }), crear("small", { textContent: desde })]);
+      const b = crear("button", { type: "button" }, [crear("span", { textContent: c }), crear("small", { textContent: `${desde} · ${despacho === 0 ? "sin costo" : despacho == null ? "costo por confirmar" : pesos(despacho)}` })]);
       b.dataset.pedirComuna = c;
       return crear("li", {}, [b]);
     }));
@@ -311,6 +319,7 @@
       const k = e.target.dataset && e.target.dataset.campo;
       if (!k) return;
       if (k === "cantidadOtra") estado.cantidad = Number(e.target.value); else estado[k] = e.target.value;
+      if (k === "comuna") ajustarCantidad();
       if (dialogo.open) error("");
       if (["producto", "comuna", "cantidadOtra", "fecha"].includes(k)) pintar(); else guardar();
     });
