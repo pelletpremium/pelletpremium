@@ -74,7 +74,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/montserrat.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fuego.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=22">
+  <link rel="stylesheet" href="estilos.css?v=24">
   <script src="datos.js?v=18"></script>
   <script>
     // Se decide antes de dibujar la página, para que no parpadee la otra versión.
@@ -121,7 +121,7 @@
             <label class="campo">¿Cómo quieres recibir tus sacos?
               <select name="entrega"><option value="despacho">Reparto a domicilio</option><option value="retiro">Retiro en tienda (desde 1 saco)</option></select>
             </label>
-            <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
+            <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select><small class="costo-reparto">El costo del despacho depende del destino. Te confirmamos el total por WhatsApp antes de agendar.</small></label>
             <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
           </div>
           <div class="consulta-parte" data-parte="Datos de entrega" hidden>
@@ -280,6 +280,7 @@
       </div>
     </section>
   </main>
+  <a class="whatsapp-flotante" href="https://wa.me/56993276429" data-enlace-consulta target="_blank" rel="noopener" aria-label="Hablar directamente con Pellet Xpress por WhatsApp">WhatsApp</a>
 
   <footer class="pie">
     <div class="ancho pie__fila">
