@@ -43,9 +43,15 @@
     if (!D.turnos[estado.turno]) estado.turno = "";
     if (!D.pagos.includes(estado.pago)) estado.pago = "";
     if (estado.fecha < fechaMinima()) estado.fecha = "";
+    estado.telefono = digitosCelular(estado.telefono);
     estado.paso = 1;
   }
-  const telefonoLimpio = () => estado.telefono.replace(/\D/g, "").replace(/^56(?=9\d{8}$)/, "");
+  // Admite pegar un celular chileno completo o escribir solo sus ocho dígitos.
+  function digitosCelular(valor) {
+    return valor.replace(/[\s()-]/g, "").replace(/^(?:\+?569|9)(?=\d{8}$)/, "");
+  }
+  const formatoCelular = (digitos) => "+56 9 " + digitos.slice(0, 4) + " " + digitos.slice(4);
+
   const minimo = () => (esRetiro() ? D.retiro.minimo ?? D.pedidoMinimo : D.comunas[estado.comuna]?.minimo ?? D.pedidoMinimo);
   const pallets = (n) => `${n / D.sacosPorPallet} ${n === D.sacosPorPallet ? "pallet" : "pallets"}`;
   const minimoComuna = (c) => { const m = D.comunas[c].minimo ?? D.pedidoMinimo; return m % D.sacosPorPallet ? sacos(m) : `${pallets(m)} (${sacos(m).replace(" ", "\u00a0")})`; };
@@ -79,11 +85,11 @@
   }
 
   function textoMensaje() {
-    const { p, despacho, total, kg } = calculo(), t = telefonoLimpio(), retiro = esRetiro();
+    const { p, despacho, total, kg } = calculo(), t = digitosCelular(estado.telefono), retiro = esRetiro();
     return [
       "Hola Pellet Xpress, ¿me confirman stock y disponibilidad para esta solicitud?", "",
       `Nombre: ${estado.nombre.trim()}`,
-      `Teléfono: +56 ${t[0]} ${t.slice(1, 5)} ${t.slice(5)}`,
+      `Teléfono: ${formatoCelular(t)}`,
       estado.email.trim() ? `Email: ${estado.email.trim()}` : null,
       `Producto: ${p.nombre} ${D.kgPorSaco} kg`,
       `Sacos: ${estado.cantidad} x ${D.kgPorSaco} kg (${kg} kg)`,
@@ -192,7 +198,7 @@
     }
     if (paso === 3) {
       if (estado.nombre.trim().length < 2) return ["Escribe tu nombre.", "nombre"];
-      if (!/^9\d{8}$/.test(telefonoLimpio())) return ["Ingresa un teléfono válido: 9 seguido de 8 dígitos (ej: 9 8765 4321).", "telefono"];
+      if (!/^\d{8}$/.test(digitosCelular(estado.telefono))) return ["Escribe los 8 dígitos que siguen a +56 9.", "telefono"];
       if (estado.email.trim() && !$('#asistente [data-campo="email"]').checkValidity()) return ["Revisa tu email o déjalo en blanco.", "email"];
       if (!esRetiro() && estado.direccion.trim().length < 4) return ["Escribe tu dirección.", "direccion"];
     }
@@ -238,14 +244,22 @@
 
   function iniciarConsulta() {
     const formulario = $("#consulta-stock");
-    const { marca, entrega, zona, sacos, dia, turno } = formulario.elements;
+    const { marca, entrega, zona, sacos, dia, turno, nombre, celular, correo, direccion, nota } = formulario.elements;
+    for (const campo of [celular, $('[data-campo="telefono"]')]) {
+      campo.addEventListener("input", () => {
+        const digitos = digitosCelular(campo.value);
+        if (digitos !== campo.value) campo.value = digitos;
+      });
+    }
     marca.append(...Object.values(D.productos).map((p) => new Option(p.nombre, p.nombre)));
     zona.append(...Object.keys(D.comunas).map((c) => new Option(c, c)));
     turno.append(...Object.entries(D.turnos).map(([nombre, t]) => new Option(nombre + " (" + t.horario + ")", nombre)));
     const actualizarEntrega = () => {
       const retiro = entrega.value === "retiro";
-      zona.disabled = retiro;
-      zona.closest("label").hidden = retiro;
+      for (const campo of [zona, direccion, nota]) {
+        campo.disabled = retiro;
+        campo.closest("label").hidden = retiro;
+      }
       dia.min = fechaEn(D.diasMinimos[entrega.value]);
       const minimo = retiro ? 1 : (D.comunas[zona.value]?.minimo ?? D.pedidoMinimo);
       sacos.min = String(minimo);
@@ -260,8 +274,17 @@
       const horario = turno.value ? " en la " + turno.value.toLowerCase() : "";
       const consulta = entrega.value === "retiro" ? "¿Puedo retirar en tienda" : "¿Hay reparto a " + zona.value;
       const unidad = sacos.valueAsNumber === 1 ? "saco" : "sacos";
-      const mensaje = `Hola Pellet Xpress, ¿tienen ${sacos.value} ${unidad} de ${marca.value}? ${consulta}${cuando}${horario}?`;
-      window.location.assign(wa(mensaje));
+      const mensaje = [
+        `Hola Pellet Xpress, ¿tienen ${sacos.value} ${unidad} de ${marca.value}? ${consulta}${cuando}${horario}?`,
+        `Nombre: ${nombre.value.trim()}`,
+        `Celular: ${formatoCelular(celular.value)}`,
+      ];
+      if (entrega.value === "despacho") {
+        mensaje.push(`Dirección: ${direccion.value.trim()}, ${zona.value}`);
+        if (nota.value.trim()) mensaje.push(`Indicaciones: ${nota.value.trim()}`);
+      }
+      if (correo.value) mensaje.push(`Correo: ${correo.value.trim()}`);
+      window.location.assign(wa(mensaje.join("\n")));
     });
   }
 

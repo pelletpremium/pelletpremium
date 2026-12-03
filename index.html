@@ -121,9 +121,14 @@
             <select name="entrega"><option value="despacho">Reparto a domicilio</option><option value="retiro">Retiro en tienda (desde 1 saco)</option></select>
           </label>
           <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
+          <label class="campo">Dirección de reparto<input name="direccion" autocomplete="street-address" placeholder="Calle y número, o camino y kilómetro" pattern=".*\S.*" required></label>
+          <label class="campo">Indicaciones para llegar (opcional)<input name="nota" placeholder="Condominio, departamento o referencia"></label>
           <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
           <label class="campo">Día preferido (opcional)<input name="dia" type="date"></label>
           <label class="campo">Turno preferido<select name="turno"><option value="">A coordinar</option></select></label>
+          <label class="campo">Tu nombre<input name="nombre" autocomplete="name" pattern=".*\S.*" required></label>
+          <label class="campo">Celular (8 dígitos)<span class="prefijo"><span>+56&nbsp;9</span><input name="celular" type="tel" inputmode="numeric" autocomplete="tel-local" pattern="[0-9]{8}" title="Escribe los 8 dígitos que siguen a +56 9" placeholder="12345678" required></span></label>
+          <label class="campo">Correo electrónico (opcional)<input name="correo" type="email" autocomplete="email"></label>
           <button class="boton" type="submit">Consultar por WhatsApp</button>
           <p class="tarjeta-pedido__ayuda">Se abrirá el chat con tu consulta lista para enviar.</p>
           <a data-enlace-preventa target="_blank" rel="noopener">Avísame de la preventa 2027</a>
@@ -308,7 +313,7 @@
 
       <section data-paso="3" hidden>
         <label class="campo">Nombre completo<input data-campo="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
-        <label class="campo">Teléfono / WhatsApp<span class="prefijo"><span>+56</span><input data-campo="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="9 XXXX XXXX" required></span></label>
+        <label class="campo">Teléfono / WhatsApp<span class="prefijo"><span>+56&nbsp;9</span><input data-campo="telefono" type="tel" inputmode="numeric" autocomplete="tel-local" placeholder="8 dígitos" required></span></label>
         <label class="campo">Email (opcional)<input data-campo="email" type="email" autocomplete="email" placeholder="tu@email.com"></label>
         <label class="campo" data-solo="despacho">Dirección<input data-campo="direccion" autocomplete="street-address" placeholder="Calle y número" required></label>
         <label class="campo">Comentarios (opcional)<input data-campo="comentarios" placeholder="Acceso especial, referencias, etc."></label>
@@ -334,7 +339,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
   <script src="movimiento.js?v=18"></script>
 </body>
 </html>
