@@ -100,7 +100,7 @@
         <a href="#preguntas">Preguntas</a>
       </nav>
       <button class="boton boton--chico" type="button" data-abrir-pedido="1" data-modo="pedidos">Pedir</button>
-      <a class="boton boton--chico" data-enlace-consulta target="_blank" rel="noopener" data-modo="info">WhatsApp</a>
+      <a class="boton boton--chico" href="#consulta-stock" data-modo="info">Consultar stock</a>
     </div>
   </header>
 
@@ -113,12 +113,18 @@
           <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo, y desde un pallet en las otras comunas<span class="solo-ancho" data-modo="pedidos">, o lo retiras en tienda en la cantidad que necesites</span>.</p>
         </div>
 
-        <div class="tarjeta-pedido" data-modo="info">
-          <h2>Preventa 2027</h2>
-          <p>Escríbenos y te avisamos por WhatsApp cuando abra.</p>
-          <a class="boton" data-enlace-preventa target="_blank" rel="noopener">Avísame de la preventa</a>
-          <p class="tarjeta-pedido__ayuda">¿Otra consulta? <a data-enlace-consulta target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
-        </div>
+        <form class="tarjeta-pedido" id="consulta-stock" data-modo="info" aria-labelledby="titulo-consulta">
+          <h2 id="titulo-consulta">Consulta stock y reparto</h2>
+          <p>Te confirmamos por WhatsApp si hay sacos y cuándo podemos repartir.</p>
+          <label class="campo">Marca<select name="marca" required></select></label>
+          <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
+          <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
+          <label class="campo">Día preferido (opcional)<input name="dia" type="date"></label>
+          <label class="campo">Turno preferido<select name="turno"><option value="">A coordinar</option></select></label>
+          <button class="boton" type="submit">Consultar por WhatsApp</button>
+          <p class="tarjeta-pedido__ayuda">Se abrirá el chat con tu consulta lista para enviar.</p>
+          <a data-enlace-preventa target="_blank" rel="noopener">Avísame de la preventa 2027</a>
+        </form>
 
         <form class="tarjeta-pedido" id="pedido-rapido" data-modo="pedidos" aria-labelledby="titulo-rapido" novalidate>
           <h2 id="titulo-rapido">Arma tu pedido</h2>
@@ -250,7 +256,7 @@
       <div class="ancho final__contenido">
         <h2 id="titulo-final">¿Queda poco pellet?</h2>
         <button class="boton boton--grande" type="button" data-abrir-pedido="1" data-modo="pedidos">Arma tu pedido</button>
-        <a class="boton boton--grande" data-enlace-preventa target="_blank" rel="noopener" data-modo="info">Avísame de la preventa</a>
+        <a class="boton boton--grande" href="#consulta-stock" data-modo="info">Consultar stock y reparto</a>
         <a class="final__enlace" data-enlace-preventa data-modo="pedidos" target="_blank" rel="noopener">Avísame de la preventa 2027</a>
       </div>
     </section>
@@ -325,7 +331,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script src="movimiento.js?v=18"></script>
 </body>
 </html>

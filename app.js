@@ -81,7 +81,7 @@
   function textoMensaje() {
     const { p, despacho, total, kg } = calculo(), t = telefonoLimpio(), retiro = esRetiro();
     return [
-      "Hola Pellet Xpress, quiero hacer este pedido:", "",
+      "Hola Pellet Xpress, ¿me confirman stock y disponibilidad para esta solicitud?", "",
       `Nombre: ${estado.nombre.trim()}`,
       `Teléfono: +56 ${t[0]} ${t.slice(1, 5)} ${t.slice(5)}`,
       estado.email.trim() ? `Email: ${estado.email.trim()}` : null,
@@ -92,7 +92,7 @@
       retiro ? null : `Despacho: ${textoDespacho(despacho).toLowerCase()}`,
       `TOTAL: ${total == null ? "por confirmar" : pesos(total)}`,
       `Pago: ${estado.pago}`,
-      `Fecha: ${fechaLegible(estado.fecha)} — ${estado.turno} (${D.turnos[estado.turno].horario})`,
+      `Fecha preferida: ${fechaLegible(estado.fecha)} — ${estado.turno} (${D.turnos[estado.turno].horario})`,
       retiro ? null : `Dirección: ${estado.direccion.trim()}, ${estado.comuna}`,
       estado.comentarios.trim() ? `Comentarios: ${estado.comentarios.trim()}` : null,
     ].filter((x) => x !== null).join("\n");
@@ -236,7 +236,31 @@
     return b;
   }
 
+  function iniciarConsulta() {
+    const formulario = $("#consulta-stock");
+    const { marca, zona, sacos, dia, turno } = formulario.elements;
+    marca.append(...Object.values(D.productos).map((p) => new Option(p.nombre, p.nombre)));
+    zona.append(...Object.keys(D.comunas).map((c) => new Option(c, c)));
+    turno.append(...Object.entries(D.turnos).map(([nombre, t]) => new Option(nombre + " (" + t.horario + ")", nombre)));
+    dia.min = fechaEn(D.diasMinimos.despacho);
+    const actualizarMinimo = () => {
+      const minimo = D.comunas[zona.value]?.minimo ?? D.pedidoMinimo;
+      sacos.min = String(minimo);
+      sacos.placeholder = "Desde " + minimo + " sacos";
+    };
+    zona.addEventListener("change", actualizarMinimo);
+    actualizarMinimo();
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const cuando = dia.value ? " el " + fechaLegible(dia.value) : "";
+      const horario = turno.value ? " en la " + turno.value.toLowerCase() : "";
+      const mensaje = `Hola Pellet Xpress, ¿tienen ${sacos.value} sacos de ${marca.value}? ¿Hay reparto a ${zona.value}${cuando}${horario}?`;
+      window.location.assign(wa(mensaje));
+    });
+  }
+
   function iniciar() {
+    iniciarConsulta();
     recuperar();
     $$("[data-prueba]").forEach((e) => { e.hidden = !D.vistaDePrueba; });
     $$('select[data-campo="producto"]').forEach((s) => s.append(...Object.entries(D.productos).map(([v, p]) => new Option(`${p.nombre} · saco de ${D.kgPorSaco} kg`, v))));
