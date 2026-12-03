@@ -74,7 +74,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/montserrat.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fuego.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="estilos.css?v=18">
+  <link rel="stylesheet" href="estilos.css?v=22">
   <script src="datos.js?v=18"></script>
   <script>
     // Se decide antes de dibujar la página, para que no parpadee la otra versión.
@@ -113,24 +113,33 @@
           <p class="portada__bajada">AcoPellet y Pellpac en sacos de 15 kg. Te lo llevamos desde <span data-minimo>30</span> sacos en Chillán y Chillán Viejo, y desde un pallet en las otras comunas. También puedes retirar desde un saco en tienda.</p>
         </div>
 
-        <form class="tarjeta-pedido" id="consulta-stock" data-modo="info" aria-labelledby="titulo-consulta">
-          <h2 id="titulo-consulta">Consulta disponibilidad</h2>
-          <p>Elige reparto a domicilio o retiro en tienda. Te confirmamos el stock y el horario por WhatsApp.</p>
-          <label class="campo">Marca<select name="marca" required></select></label>
-          <label class="campo">¿Cómo quieres recibir tus sacos?
-            <select name="entrega"><option value="despacho">Reparto a domicilio</option><option value="retiro">Retiro en tienda (desde 1 saco)</option></select>
-          </label>
-          <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
-          <label class="campo">Dirección de reparto<input name="direccion" autocomplete="street-address" placeholder="Calle y número, o camino y kilómetro" pattern=".*\S.*" required></label>
-          <label class="campo">Indicaciones para llegar (opcional)<input name="nota" placeholder="Condominio, departamento o referencia"></label>
-          <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
-          <label class="campo">Día preferido (opcional)<input name="dia" type="date"></label>
-          <label class="campo">Turno preferido<select name="turno"><option value="">A coordinar</option></select></label>
-          <label class="campo">Tu nombre<input name="nombre" autocomplete="name" pattern=".*\S.*" required></label>
-          <label class="campo">Celular (8 dígitos)<span class="prefijo"><span>+56&nbsp;9</span><input name="celular" type="tel" inputmode="numeric" autocomplete="tel-local" pattern="[0-9]{8}" title="Escribe los 8 dígitos que siguen a +56 9" placeholder="12345678" required></span></label>
-          <label class="campo">Correo electrónico (opcional)<input name="correo" type="email" autocomplete="email"></label>
-          <button class="boton" type="submit">Consultar por WhatsApp</button>
-          <p class="tarjeta-pedido__ayuda">Se abrirá el chat con tu consulta lista para enviar.</p>
+        <form class="tarjeta-pedido" id="consulta-stock" data-modo="info" novalidate aria-labelledby="titulo-consulta">
+          <p class="consulta-progreso" id="consulta-progreso">Parte 1 de 3</p>
+          <h2 id="titulo-consulta" tabindex="-1" aria-describedby="consulta-progreso">Tu pedido</h2>
+          <div class="consulta-parte" data-parte="Tu pedido">
+            <label class="campo">Marca<select name="marca" required></select></label>
+            <label class="campo">¿Cómo quieres recibir tus sacos?
+              <select name="entrega"><option value="despacho">Reparto a domicilio</option><option value="retiro">Retiro en tienda (desde 1 saco)</option></select>
+            </label>
+            <label class="campo">Comuna de despacho<select name="zona" required><option value="">Elige tu comuna</option></select></label>
+            <label class="campo">Cantidad de sacos<input name="sacos" type="number" step="1" inputmode="numeric" required></label>
+          </div>
+          <div class="consulta-parte" data-parte="Datos de entrega" hidden>
+            <label class="campo">Dirección de reparto<input name="direccion" autocomplete="street-address" placeholder="Calle y número, o camino y kilómetro" pattern=".*\S.*" required></label>
+            <label class="campo">Indicaciones para llegar (opcional)<input name="nota" placeholder="Condominio, departamento o referencia"></label>
+            <label class="campo">Día preferido (opcional)<input name="dia" type="date"></label>
+            <label class="campo">Turno preferido<select name="turno"><option value="">A coordinar</option></select></label>
+          </div>
+          <div class="consulta-parte" data-parte="Tus datos" hidden>
+            <label class="campo">Tu nombre<input name="nombre" autocomplete="name" pattern=".*\S.*" required></label>
+            <label class="campo">Celular (8 dígitos)<span class="prefijo"><span>+56&nbsp;9</span><input name="celular" type="tel" inputmode="numeric" autocomplete="tel-local" pattern="[0-9]{8}" title="Escribe los 8 dígitos que siguen a +56 9" placeholder="12345678" required></span></label>
+            <label class="campo">Correo electrónico (opcional)<input name="correo" type="email" autocomplete="email"></label>
+            <p class="tarjeta-pedido__ayuda">Te confirmamos el stock y el horario por WhatsApp.</p>
+          </div>
+          <div class="consulta-acciones">
+            <button class="boton boton--claro" type="button" id="consulta-volver" hidden>Volver</button>
+            <button class="boton" type="submit" id="consulta-avanzar">Continuar</button>
+          </div>
           <a data-enlace-preventa target="_blank" rel="noopener">Avísame de la preventa 2027</a>
         </form>
 
@@ -339,7 +348,7 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
   <script src="movimiento.js?v=18"></script>
 </body>
 </html>

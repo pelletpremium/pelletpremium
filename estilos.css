@@ -211,3 +211,10 @@ details p{margin-top:9px;padding-left:26px;color:var(--ceniza-clara)}
 }
 @media (max-width:400px){.opciones--dos{grid-template-columns:minmax(0,1fr)}.ficha{gap:16px}.ficha dd{font-size:18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton,.opcion,.encabezado{transition:none}.boton:hover,.boton:active{transform:none}.dialogo[open]{animation:none}}
+
+/* Consulta guiada de stock y entrega. */
+#consulta-stock{scroll-margin-top:90px;gap:10px}
+.consulta-progreso{font-size:14px;font-weight:700}
+.consulta-parte{display:grid;gap:10px;min-width:0}
+.consulta-acciones{display:flex;flex-wrap:wrap;gap:8px}
+.consulta-acciones button[type=submit]{flex:1}

@@ -268,8 +268,39 @@
     entrega.addEventListener("change", actualizarEntrega);
     zona.addEventListener("change", actualizarEntrega);
     actualizarEntrega();
+    const partes = Array.from(formulario.querySelectorAll("[data-parte]"));
+    const titulo = $("#titulo-consulta");
+    const volver = $("#consulta-volver");
+    const avanzar = $("#consulta-avanzar");
+    let parte = 0;
+
+    function mostrarParte(indice) {
+      parte = indice;
+      partes.forEach((panel, i) => { panel.hidden = i !== indice; });
+      titulo.textContent = partes[indice].dataset.parte;
+      $("#consulta-progreso").textContent = `Parte ${indice + 1} de ${partes.length}`;
+      volver.hidden = indice === 0;
+      avanzar.textContent = indice === partes.length - 1 ? "Consultar por WhatsApp" : "Continuar";
+      titulo.focus({ preventScroll: true });
+      formulario.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+
+    volver.addEventListener("click", () => mostrarParte(parte - 1));
     formulario.addEventListener("submit", (evento) => {
       evento.preventDefault();
+      // Revisa también las partes anteriores por si el navegador autocompletó un campo.
+      for (let i = 0; i <= parte; i++) {
+        const invalido = Array.from(partes[i].querySelectorAll("input, select")).find((campo) => !campo.validity.valid && !campo.disabled);
+        if (invalido) {
+          if (i !== parte) mostrarParte(i);
+          invalido.reportValidity();
+          return;
+        }
+      }
+      if (parte < partes.length - 1) {
+        mostrarParte(parte + 1);
+        return;
+      }
       const cuando = dia.value ? " el " + fechaLegible(dia.value) : "";
       const horario = turno.value ? " en la " + turno.value.toLowerCase() : "";
       const consulta = entrega.value === "retiro" ? "¿Puedo retirar en tienda" : "¿Hay reparto a " + zona.value;
